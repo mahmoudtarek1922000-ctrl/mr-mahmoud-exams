@@ -114,28 +114,27 @@ export default function Home() {
   };
 
   return (
-    <div dir="rtl" className="flex h-screen bg-gray-100 font-sans">
-      <aside className="w-72 bg-gray-900 text-white flex flex-col shadow-2xl">
-        <div className="p-6 text-center border-b border-gray-700 bg-gray-950">
-          <h1 className="text-2xl font-bold text-blue-400">Mr. Mahmoud Tarek</h1>
-          <p className="text-sm text-gray-400 mt-2">Exams Platform</p>
-        </div>
-      </aside>
+    <div dir="rtl" className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4 md:p-8 font-sans">
+      {/* هيدر الصفحة */}
+      <header className="text-center mb-8">
+        <h1 className="text-3xl font-bold text-blue-900">Mr. Mahmoud Tarek</h1>
+        <p className="text-gray-600 mt-2">Exams Platform</p>
+      </header>
 
-      <main className="flex-1 p-10 overflow-y-auto flex items-center justify-center">
+      <main className="max-w-3xl mx-auto">
         {step === 'login' && (
-          <div className="bg-white p-10 rounded-2xl shadow-lg w-full max-w-xl">
-            <h2 className="text-3xl font-bold text-gray-800 mb-8 text-center">تسجيل دخول الامتحان</h2>
-            <div className="space-y-6">
-              <input value={name} onChange={(e) => setName(e.target.value)} placeholder="اسم الطالب" className="w-full p-4 border rounded-xl" />
-              <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="رقم واتساب ولي الأمر" className="w-full p-4 border rounded-xl" />
-              <select value={grade} onChange={(e) => setGrade(e.target.value)} className="w-full p-4 border rounded-xl">
+          <div className="bg-white p-8 md:p-10 rounded-3xl shadow-xl border border-blue-100">
+            <h2 className="text-2xl font-bold text-gray-800 mb-6 text-center">تسجيل دخول الامتحان</h2>
+            <div className="space-y-4">
+              <input value={name} onChange={(e) => setName(e.target.value)} placeholder="اسم الطالب" className="w-full p-4 border rounded-xl bg-gray-50 focus:ring-2 focus:ring-blue-400 outline-none" />
+              <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="رقم واتساب ولي الأمر" className="w-full p-4 border rounded-xl bg-gray-50 focus:ring-2 focus:ring-blue-400 outline-none" />
+              <select value={grade} onChange={(e) => setGrade(e.target.value)} className="w-full p-4 border rounded-xl bg-gray-50 focus:ring-2 focus:ring-blue-400 outline-none">
                 <option value="">اختر المرحلة...</option>
                 <option value="prep1">الصف الأول الإعدادي</option>
                 <option value="prep2">الصف الثاني الإعدادي</option>
                 <option value="prep3">الصف الثالث الإعدادي</option>
               </select>
-              <button onClick={handleStartExam} disabled={loading} className="w-full font-bold py-4 rounded-xl bg-blue-600 text-white">
+              <button onClick={handleStartExam} disabled={loading} className="w-full font-bold py-4 rounded-xl bg-blue-600 text-white hover:bg-blue-700 transition duration-300">
                 {loading ? "جاري التحميل..." : "بدء الامتحان"}
               </button>
             </div>
@@ -143,33 +142,39 @@ export default function Home() {
         )}
 
         {step === 'exam' && (
-          <div className="bg-white p-8 rounded-2xl shadow-lg w-full max-w-3xl">
-            <div className="flex justify-between items-center mb-6">
-              <h2 className="text-2xl font-bold">الامتحان الإلكتروني</h2>
-              <div className="bg-red-100 text-red-600 font-bold px-4 py-2 rounded-xl">⏱️ {formatTime(timeLeft)}</div>
+          <div className="bg-white p-6 md:p-10 rounded-3xl shadow-xl border border-blue-100">
+            <div className="flex justify-between items-center mb-8 border-b pb-4">
+              <h2 className="text-xl font-bold text-gray-800">الامتحان الإلكتروني</h2>
+              <div className="bg-red-50 text-red-600 font-bold px-6 py-2 rounded-full border border-red-200">
+                ⏱️ {formatTime(timeLeft)}
+              </div>
             </div>
+            
             <div className="space-y-8">
               {questions.map((q, idx) => (
-                <div key={q.id} className="p-6 bg-gray-50 rounded-xl">
-                  <h3 className="font-semibold mb-4">{idx + 1}. {q.question}</h3>
+                <div key={q.id} className="p-6 bg-gray-50 rounded-2xl border border-gray-100">
+                  <h3 className="font-semibold text-gray-800 mb-4">{idx + 1}. {q.question}</h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {['a', 'b', 'c', 'd'].map((opt) => (
-                      <label key={opt} className={`p-4 rounded-xl border cursor-pointer ${userAnswers[q.id] === opt ? 'bg-blue-100 border-blue-500' : 'bg-white'}`}>
-                        <input type="radio" name={`q-${q.id}`} onChange={() => setUserAnswers({...userAnswers, [q.id]: opt})} /> {q[`option_${opt}`]}
+                      <label key={opt} className={`p-4 rounded-xl border-2 cursor-pointer transition ${userAnswers[q.id] === opt ? 'bg-blue-50 border-blue-500' : 'bg-white border-gray-200 hover:border-blue-200'}`}>
+                        <input type="radio" className="hidden" name={`q-${q.id}`} onChange={() => setUserAnswers({...userAnswers, [q.id]: opt})} /> 
+                        <span className="text-gray-700">{q[`option_${opt}`]}</span>
                       </label>
                     ))}
                   </div>
                 </div>
               ))}
             </div>
-            <button onClick={handleSubmitExam} className="w-full mt-8 py-4 bg-green-600 text-white rounded-xl">إنهاء الامتحان</button>
+            <button onClick={handleSubmitExam} className="w-full mt-8 py-4 bg-green-600 text-white rounded-xl font-bold hover:bg-green-700 transition">إنهاء الامتحان</button>
           </div>
         )}
 
         {step === 'result' && (
-          <div className="bg-white p-10 rounded-2xl shadow-lg w-full max-w-xl text-center">
-            <h2 className="text-3xl font-bold mb-4">تم إنهاء الامتحان!</h2>
+          <div className="bg-white p-10 rounded-3xl shadow-xl text-center border border-blue-100">
+            <h2 className="text-3xl font-bold text-gray-800 mb-6">تم إنهاء الامتحان!</h2>
+            <p className="text-gray-600 mb-4">نتيجتك هي</p>
             <div className="text-6xl font-extrabold text-blue-600 mb-8">{score} / {questions.length}</div>
+            <button onClick={() => window.location.reload()} className="text-blue-600 underline">إعادة تحميل الصفحة</button>
           </div>
         )}
       </main>
